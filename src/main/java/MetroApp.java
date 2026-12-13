@@ -64,7 +64,6 @@ public class MetroApp extends Application {
         resultArea.setPromptText("Здесь появится найденный маршрут...");
 
         searchButton.setOnAction(event -> {
-            logger.debug("Форма поиска сброшена");
 
             String startName = startStation.getValue();
             String endName = endStation.getValue();
@@ -122,6 +121,7 @@ public class MetroApp extends Application {
         });
 
         resetButton.setOnAction(event -> {
+            logger.debug("Форма поиска сброшена");
             startStation.setValue(null);
             endStation.setValue(null);
             resultArea.clear();
