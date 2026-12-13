@@ -20,6 +20,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class MetroApp extends Application {
 
+    private static final Logger logger = LogManager.getLogger(MetroApp.class);
     /**
      * Создаёт и отображает графический интерфейс приложения.
      * Настраивает элементы управления, загружает станции метро
@@ -27,7 +28,6 @@ public class MetroApp extends Application {
      *
      * @param stage главное окно приложения
      */
-    private static final Logger logger = LogManager.getLogger(MetroApp.class);
     @Override
     public void start(Stage stage) {
         logger.info("Запуск приложения метро");

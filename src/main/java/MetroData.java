@@ -174,10 +174,6 @@ public class MetroData {
             "Кировский завод", "Красная",
             "Путиловская", "Коричневая", 3, 3);
 
-
-        System.out.println("Количество станций: " + graph.getStations().size());
-        System.out.println("Симметричность графа: " + graph.isSymmetric());
-
         return graph;
     }
 
