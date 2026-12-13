@@ -18,3 +18,6 @@ MetroApp.jar
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Application logs
+logs/

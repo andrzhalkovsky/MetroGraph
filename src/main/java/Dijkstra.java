@@ -1,4 +1,6 @@
 import java.util.Arrays;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Реализует алгоритм Дейкстры для поиска кратчайшего маршрута
@@ -9,6 +11,7 @@ import java.util.Arrays;
 public class Dijkstra {
 
     private static final int INFINITY = 999999;
+    private static final Logger logger = LogManager.getLogger(Dijkstra.class);
 
     /**
      * Находит кратчайшие пути от начальной станции до всех
@@ -24,6 +27,7 @@ public class Dijkstra {
         int startIndex = graph.getStationIndexById(startId);
 
         if (startIndex == -1) {
+            logger.error("Не удалось найти начальную станцию с ID: {}", startId);
             throw new IllegalArgumentException("Invalid station ID");
         }
 

@@ -9,6 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.geometry.Insets;
 import javafx.scene.layout.HBox;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * Графическое приложение для построения маршрутов
@@ -25,13 +27,21 @@ public class MetroApp extends Application {
      *
      * @param stage главное окно приложения
      */
+    private static final Logger logger = LogManager.getLogger(MetroApp.class);
     @Override
     public void start(Stage stage) {
+        logger.info("Запуск приложения метро");
 
         Label title = new Label("Метро Санкт-Петербурга");
         title.getStyleClass().add("title");
 
         MetroGraph graph = MetroData.createGraph();
+
+        logger.info("Граф метро загружен. Количество станций: {}",
+            graph.getStations().size());
+
+        logger.info("Проверка симметричности графа: {}",
+            graph.isSymmetric());
 
         ComboBox<String> startStation = new ComboBox<>();
         ComboBox<String> endStation = new ComboBox<>();
@@ -54,14 +64,18 @@ public class MetroApp extends Application {
         resultArea.setPromptText("Здесь появится найденный маршрут...");
 
         searchButton.setOnAction(event -> {
+            logger.debug("Форма поиска сброшена");
 
             String startName = startStation.getValue();
             String endName = endStation.getValue();
 
             if (startName == null || endName == null) {
                 resultArea.setText("Выберите обе станции!");
+                logger.warn("Попытка поиска маршрута без выбора обеих станций");
                 return;
             }
+
+            logger.info("Поиск маршрута: {} -> {}", startName, endName);
 
             Station start = findStationByName(graph, startName);
             Station end = findStationByName(graph, endName);
@@ -76,8 +90,15 @@ public class MetroApp extends Application {
 
             if (route.getStations().length == 0) {
                 resultArea.setText("Маршрут не найден.");
+                logger.warn("Маршрут не найден: {} -> {}", startName, endName);
                 return;
             }
+
+            logger.info(
+                "Маршрут найден. Время: {} мин., пересадок: {}",
+                route.getTotalTime(),
+                route.getTransferCount()
+            );
 
             StringBuilder output = new StringBuilder();
 
