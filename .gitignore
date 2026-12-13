@@ -1,0 +1,20 @@
+
+# Maven
+target/
+
+# Java compiled files
+*.class
+out/
+
+# Old JavaFX SDK
+javafx-sdk-*/
+
+# Old JAR files
+MetroApp.jar
+
+# IDE settings
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
